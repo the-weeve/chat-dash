@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Aerovex Marketing Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Marketing Dashboard</h1>
+      <p class="hint">Upload a CSV to update KPIs and charts (runs 100% in your browser).</p>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="select-wrap">
+        <label for="rangeSelect">Range</label>
+        <select id="rangeSelect">
+          <option value="all">All time</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="7">Last 7 days</option>
+        </select>
+      </div>
+
+      <div class="select-wrap">
+        <label for="channelSelect">Channel</label>
+        <select id="channelSelect">
+          <option value="all" selected>All channels</option>
+        </select>
+      </div>
+
+      <button id="downloadTemplateBtn" class="btn btn-ghost" type="button">Download CSV template</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card dropzone" id="dropzone" aria-label="Upload CSV">
+      <div class="dropzone-left">
+        <strong>Upload CSV Data</strong>
+        <small>Drag & drop your CSV here, or click Upload. Nothing leaves your computer.</small>
+        <div class="meta" id="fileMeta">No file loaded (demo data shown).</div>
+      </div>
+      <div class="dropzone-right">
+        <label class="btn" for="fileInput">Upload CSV</label>
+        <input id="fileInput" type="file" accept=".csv,text/csv" />
+        <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="KPIs">
+      <div class="card kpi">
+        <div class="kpi-title">Total Spend</div>
+        <div class="kpi-value" id="kpiSpend">$0</div>
+        <div class="kpi-sub" id="kpiSpendSub">—</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-title">Impressions</div>
+        <div class="kpi-value" id="kpiImpr">0</div>
+        <div class="kpi-sub" id="kpiImprSub">—</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-title">Clicks</div>
+        <div class="kpi-value" id="kpiClicks">0</div>
+        <div class="kpi-sub" id="kpiClicksSub">CTR —</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-title">Conversions</div>
+        <div class="kpi-value" id="kpiConv">0</div>
+        <div class="kpi-sub" id="kpiConvSub">CPA —</div>
+      </div>
+    </section>
+
+    <section class="charts" aria-label="Charts">
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">Spend Over Time</div>
+            <div class="meta">Sum of spend by day</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartSpend"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">Clicks & Conversions</div>
+            <div class="meta">Clicks and conversions by day</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartPerf"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card notes">
+      <strong>Expected CSV headers</strong>
+      <div class="note-grid">
+        <div>
+          <div class="pill">required</div>
+          <code>date</code> (YYYY-MM-DD) &nbsp; <code>spend</code> &nbsp; <code>impressions</code> &nbsp; <code>clicks</code> &nbsp; <code>conversions</code>
+        </div>
+        <div>
+          <div class="pill">optional</div>
+          <code>revenue</code> &nbsp; <code>channel</code> &nbsp; <code>campaign</code>
+        </div>
+      </div>
+      <div class="meta">Tip: If your export uses different column names (Meta/Google often do), the app auto-maps common ones. If anything doesn’t map, tell me the headers and I’ll update the mapping.</div>
+    </section>
+
+    <footer class="footer">
+      <span>Static dashboard — hosted on GitHub + Netlify.</span>
+      <span class="muted">v1</span>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
